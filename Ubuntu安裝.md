@@ -3,6 +3,8 @@
 
 sudo apt install fcitx fcitx-table
 
+sudo apt autoremove ibus*
+
 press command key and search input, and choose 'OK', 'Yes', 'fcitx', 'OK'
 
 download sogou deb package & double-click deb package to install
