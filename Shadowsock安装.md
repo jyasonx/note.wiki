@@ -2,11 +2,9 @@
 
 ### 环境
 
-OS: Ubuntu 14.04 LTS
-
-Cloud: AWS
-
-User: root
+* OS: Ubuntu 14.04 LTS
+* Cloud: AWS
+* User: root
 
 ### 安装python-pip及shadowsock
 
