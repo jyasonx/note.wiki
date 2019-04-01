@@ -66,3 +66,14 @@ ssserver -c /etc/shadowsocks.json -d stop
 ### 添加开机启动
 
 修改/etc/rc.local,在'exit 0'之前添加启动服务脚本
+
+## Client安装
+
+### Windows
+
+[官方教程](https://github.com/shadowsocks/shadowsocks-windows/wiki/Shadowsocks-Windows-%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
+
+1. 需要安装.NET Framework 4.6.2 和 Microsoft Visual C++ 2015 Redistributable
+2. 下载Shadowsocks客户端
+3. 启动shadowsocks.exe后，右键配置服务器IP，端口，密码等
+4. 右键选择启动代理（可以在右键菜单中选择代理模式，默认是PAC代理）
