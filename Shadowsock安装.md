@@ -77,3 +77,81 @@ ssserver -c /etc/shadowsocks.json -d stop
 2. 下载Shadowsocks客户端
 3. 启动shadowsocks.exe后，右键配置服务器IP，端口，密码等
 4. 右键选择启动代理（可以在右键菜单中选择代理模式，默认是PAC代理）
+
+### Ubuntu 18.04
+
+#### 安装shadowsocks客户端
+
+```shell
+sudo su -
+apt install build-essential python-pip
+pip install setuptools wheel
+pip install -upgrade setuptools wheel
+```
+
+上述安装方式也可以通过apt直接安装
+
+```shell
+sudo apt install shadowsocks
+```
+
+编辑配置文件/etc/shadowsocks.json（apt直接安装的有默认配置文件/etc/shadowsocks/config）
+
+```
+{
+  "server": "<server_ip>",
+  "server_port": 8388,
+  "local_address": "127.0.0.1",
+  "local_port": 1080,
+  "password": "<your_password>",
+  "timeout": 300,
+  "method": "aes-256-cfb"
+}
+```
+
+启动shadowsocks客户端
+
+这里也需要root或sudo执行，否则会有权限问题
+
+```shell
+sudo sslocal -c /etc/shadowsocks.json -d start
+```
+
+停止服务
+
+```shell
+sudo sslocal -c /etc/shadowsocks.json -d stop
+```
+
+##### 安装代理服务
+
+这时会发现还是无法翻墙，这里就需要代理服务客户端来配合，这里使用privoxy
+
+```shell
+apt install privoxy
+```
+
+修改配置文件/etc/privoxy/config，在第1337行打开注解，修改为：
+
+```
+forward-socks5t / 127.0.0.1:1080 .
+```
+
+重启privoxy服务
+
+```shell
+sudo service prixovy restart
+```
+
+设置 http_proxy 和https_proxy 或直接设置浏览器或系统的代理即可
+
+```shell
+export http_proxy=http://localhost:8118
+export https_proxy=http://localhost:8118
+```
+
+这里稍后尝试下PAC代理，详见参考
+
+#### 参考
+
+http://www.diosfun.com/2018/06/29/init-env/ubuntu18-04%E5%AE%89%E8%A3%85shadowsocks%E5%AE%A2%E6%88%B7%E7%AB%AF
