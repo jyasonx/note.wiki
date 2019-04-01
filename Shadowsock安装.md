@@ -150,7 +150,27 @@ export http_proxy=http://localhost:8118
 export https_proxy=http://localhost:8118
 ```
 
-这里稍后尝试下PAC代理，详见参考
+##### PAC方式代理
+
+安装GenPAC
+
+```shell
+sudo pip install genpac
+sudo pip install --upgrade genpac
+```
+生成pac文件
+
+```shell
+mkdir -p ~/config
+cd ~/config
+sudo genpac --proxy="SOCKS5 127.0.0.1:1080" -o autoproxy.pac --gfwlist-url="https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
+```
+
+设置系统代理
+
+进入设置：系统设置 -> 网络 -> 网络代理，选择automatic，配置url：file:///home/xxx/config/autoproxy.pac
+
+完成
 
 #### 参考
 
