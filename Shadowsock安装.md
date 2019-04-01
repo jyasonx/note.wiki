@@ -86,7 +86,7 @@ ssserver -c /etc/shadowsocks.json -d stop
 sudo su -
 apt install build-essential python-pip
 pip install setuptools wheel
-pip install -upgrade setuptools wheel
+pip install --upgrade setuptools wheel
 ```
 
 上述安装方式也可以通过apt直接安装
