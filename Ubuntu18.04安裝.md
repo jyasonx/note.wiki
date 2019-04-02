@@ -12,6 +12,13 @@ chmod -w /etc/suders
 # 上述操作也可以用 sudo visudo 来修改，不过用起来不太习惯
 ```
 
+### Wechat安装
+
+[electronic-wechat下载] https://github.com/kooritea/electronic-wechat/releases
+
+解压并移动到/opt目录，复制目录下的electronic-wechat.desktop到~/Desktop
+
+双击点击信任即可。
 
 ### 搜狗输入法安装
 
