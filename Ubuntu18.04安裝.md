@@ -1,4 +1,23 @@
 
+### sudo免密
+
+```shell
+sudo su -
+chmod +w /etc/sudoers
+# vi /etc/sudoers 修改文件
+chmod -w /etc/suders
+
+# 上述操作也可以用 sudo visudo 来修改，不过用起来不太习惯
+```
+
+添加一行
+
+```
+%<user> ALL=(ALL:ALL) NOPASSWD:ALL
+```
+
+重启
+
 ### 搜狗输入法安装
 
 #### 安装fcitx
