@@ -12,6 +12,12 @@ chmod -w /etc/suders
 # 上述操作也可以用 sudo visudo 来修改，不过用起来不太习惯
 ```
 
+### 远程桌面
+
+在Ubuntu软件商店中搜索remote desktop viewer, 安装Remote Desktop Viewer
+
+注意：连接window时，需要选择连接方式是RDP
+
 ### Wechat安装
 
 [electronic-wechat下载] https://github.com/kooritea/electronic-wechat/releases
