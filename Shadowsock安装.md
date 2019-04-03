@@ -6,6 +6,8 @@
 * Cloud: AWS
 * User: root
 
+这里推荐使用14.04，其他版本多少会存在问题
+
 ### 安装python-pip及shadowsock
 
 ```shell
@@ -128,6 +130,8 @@ sudo sslocal -c /etc/shadowsocks.json -d stop
 
 这时会发现还是无法翻墙，这里就需要代理服务客户端来配合，这里使用privoxy
 
+这里没有用 polipo，主要安装是会与原生的软件抢占53端口
+
 ```shell
 apt install privoxy
 ```
@@ -173,6 +177,44 @@ sudo genpac --proxy="SOCKS5 127.0.0.1:1080" -o autoproxy.pac --gfwlist-url="http
 
 完成
 
-#### 参考
+注：PAC的模式不太稳定，在部分网络环境下，无法翻墙
+
+##### 参考
 
 http://www.diosfun.com/2018/06/29/init-env/ubuntu18-04%E5%AE%89%E8%A3%85shadowsocks%E5%AE%A2%E6%88%B7%E7%AB%AF
+
+##### polipo安装（补充）
+
+```shell
+apt install polipo
+```
+
+修改配置文件/etc/polipo/config
+
+```
+# This file only needs to list configuration variables that deviate
+# from the default values. See /usr/share/doc/polipo/examples/config.sample
+# and "polipo -v" for variables you can tweak and further information.
+logSyslog = false
+logFile = "/var/log/polipo/polipo.log"
+
+socksParentProxy = "127.0.0.1:1080"
+socksProxyType = socks5
+
+chunkHighMark = 50331648
+objectHighMark = 16384
+
+serverMaxSlots = 64
+serverSlots = 16
+serverSlots1 = 32
+
+proxyAddress = "0.0.0.0"
+proxyPort = 8123
+```
+
+重启服务并设置代理环境变量
+
+```shell
+sudo /etc/init.d/polipo restart
+export http_proxy=http://127.0.0.1:8123/ 
+```
