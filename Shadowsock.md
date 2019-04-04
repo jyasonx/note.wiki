@@ -218,3 +218,13 @@ proxyPort = 8123
 sudo /etc/init.d/polipo restart
 export http_proxy=http://127.0.0.1:8123/ 
 ```
+##### shadowsocks启动python报错'...undefined symbol: EVP_CIPHER_CTX_cleanup'
+
+主要原因是libcrypto.so的版本升级造成
+
+解决方法
+
+修改'~/.local/lib/python2.7/site-packages/shadowsocks/crypto/openssl.py'文件，替换cleanup方法为reset
+```
+:%s/cleanup/reset/
+```
