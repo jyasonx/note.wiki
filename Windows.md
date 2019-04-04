@@ -4,6 +4,14 @@
 
 ### 删除目录
 
-```
+```shell
 rd /s /q <dirname>
+```
+
+### 查看端口被占用的进程
+
+```shell
+netstat -aon | findstr <port>
+# 最后一个字段显示端口占用进程的ID
+tasklist | findstr <process_id>
 ```
