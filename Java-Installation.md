@@ -1,6 +1,6 @@
 ## Install java 8 on Debian with apt
 
-    # deprecated command
+    # deprecated command (Ubuntu 18.04 还是可以使用这个ppa)
     sudo add-apt-repository ppa:webupd8team/java
     # use following command
     echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" | sudo tee /etc/apt/sources.list.d/webupd8team-java.list
