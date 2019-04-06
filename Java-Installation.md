@@ -10,6 +10,7 @@
     sudo apt update
     sudo apt install oracle-java8-installer
 
+如果下载jdk慢,可以将下载的tar.gz包,放在 /var/cache/oracle-jdk8-installer 目录下
 
 ## Reference
 
