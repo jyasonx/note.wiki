@@ -12,6 +12,11 @@
 
 如果下载jdk慢,可以将下载的tar.gz包,放在 /var/cache/oracle-jdk8-installer 目录下
 
+切换java版本
+```shell
+sudo update-alternatives --config java
+```
+
 ## Reference
 
 http://www.webupd8.org/2014/03/how-to-install-oracle-java-8-in-debian.html
